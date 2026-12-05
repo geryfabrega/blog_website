@@ -3,21 +3,24 @@
 
 import post0 from "../blog-posts/chromebook-commute-cpp.md?raw";
 import post1 from "../blog-posts/elephant-memory.md?raw";
-import post2 from "../blog-posts/orange-game-engine.md?raw";
-import post3 from "../blog-posts/os.md?raw";
-import post4 from "../blog-posts/welcome-to-my-blog.md?raw";
+import post2 from "../blog-posts/metacognitive-weight-editing.md?raw";
+import post3 from "../blog-posts/orange-game-engine.md?raw";
+import post4 from "../blog-posts/os.md?raw";
+import post5 from "../blog-posts/welcome-to-my-blog.md?raw";
 
 export const blogPostModules: Record<string, string> = {
   "../blog-posts/chromebook-commute-cpp.md?raw": post0,
   "../blog-posts/elephant-memory.md?raw": post1,
-  "../blog-posts/orange-game-engine.md?raw": post2,
-  "../blog-posts/os.md?raw": post3,
-  "../blog-posts/welcome-to-my-blog.md?raw": post4,
+  "../blog-posts/metacognitive-weight-editing.md?raw": post2,
+  "../blog-posts/orange-game-engine.md?raw": post3,
+  "../blog-posts/os.md?raw": post4,
+  "../blog-posts/welcome-to-my-blog.md?raw": post5,
 };
 
 export const blogPostSlugs: string[] = [
   "chromebook-commute-cpp",
   "elephant-memory",
+  "metacognitive-weight-editing",
   "orange-game-engine",
   "os",
   "welcome-to-my-blog",

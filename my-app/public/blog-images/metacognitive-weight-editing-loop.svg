@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-labelledby="mwe-title mwe-desc">
+  <title id="mwe-title">Metacognitive Weight Editing Closed Loop</title>
+  <desc id="mwe-desc">Diagram of the closed-loop weight-editing architecture: an outside LLM agent localizes Sparse Autoencoder features, stages surgical weight edits in a reversible sandbox with KL and keeper guards, commits passing deltas to GPT-2 Small, locally patches 0.13 percent of downstream SAE latents, and verifies generalization on unseen EleutherAI lm-eval benchmarks.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#262624"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#73736E"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .serif { font-family: "Newsreader", Georgia, serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+      .card-title { font-size: 14.5px; font-weight: 600; fill: #141413; text-anchor: middle; }
+      .card-sub { font-size: 11.5px; fill: #52524E; text-anchor: middle; }
+      .step-label { font-size: 10.5px; font-weight: 500; fill: #52524E; text-anchor: middle; }
+      .tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; fill: #73736E; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Canvas card -->
+  <rect x="2" y="2" width="896" height="346" rx="10" fill="#FDFCF8" stroke="#DCDCD7" stroke-width="1.5"/>
+
+  <!-- Header label -->
+  <text x="450" y="30" class="mono tag">CLOSED-LOOP WEIGHT-SPACE PROGRAMMING (ZERO GRADIENTS · ZERO FINE-TUNING)</text>
+
+  <!-- 1. Outside Agent -->
+  <rect x="28" y="88" width="168" height="92" rx="8" fill="#F0EFE9" stroke="#262624" stroke-width="1.6"/>
+  <text x="112" y="116" class="sans card-title">Outside Agent</text>
+  <text x="112" y="137" class="mono card-sub">gpt-6.2-astra</text>
+  <text x="112" y="158" class="sans card-sub">Tool-calling loop</text>
+
+  <!-- 2. Pretrained SAEs -->
+  <rect x="246" y="88" width="176" height="92" rx="8" fill="#E8F1EE" stroke="#2D6A5B" stroke-width="1.6"/>
+  <text x="334" y="116" class="sans card-title">Pretrained SAEs</text>
+  <text x="334" y="137" class="mono card-sub">L6–L11 · 24,576 latents</text>
+  <text x="334" y="158" class="sans card-sub">Subspace denoising</text>
+
+  <!-- 3. Reversible Sandbox -->
+  <rect x="472" y="88" width="180" height="92" rx="8" fill="#FBF4E4" stroke="#9A6B1E" stroke-width="1.6"/>
+  <text x="562" y="116" class="sans card-title">Reversible Sandbox</text>
+  <text x="562" y="137" class="mono card-sub">WT2 KL ≤ 0.05</text>
+  <text x="562" y="158" class="sans card-sub">Per-subset keepers ≥ 90%</text>
+
+  <!-- 4. Edited Target Model -->
+  <rect x="702" y="88" width="170" height="92" rx="8" fill="#ECEEF6" stroke="#364B80" stroke-width="1.6"/>
+  <text x="787" y="116" class="sans card-title">Target LLM</text>
+  <text x="787" y="137" class="mono card-sub">GPT-2 Small (124M)</text>
+  <text x="787" y="158" class="sans card-sub">Gates + Rank-1 deltas</text>
+
+  <!-- Forward Arrows -->
+  <!-- Agent -> SAE -->
+  <line x1="196" y1="134" x2="242" y2="134" stroke="#262624" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="220" y="123" class="mono step-label">1. Localize</text>
+
+  <!-- SAE -> Sandbox -->
+  <line x1="422" y1="134" x2="468" y2="134" stroke="#262624" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="445" y="123" class="mono step-label">2. Stage ΔW</text>
+
+  <!-- Sandbox -> Model -->
+  <line x1="652" y1="134" x2="698" y2="134" stroke="#262624" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="675" y="123" class="mono step-label">3. Commit</text>
+
+  <!-- Guard rejected feedback: Sandbox -> Agent (top arc) -->
+  <path d="M 562 88 L 562 58 L 112 58 L 112 84" fill="none" stroke="#73736E" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"/>
+  <rect x="255" y="47" width="170" height="20" rx="4" fill="#FDFCF8"/>
+  <text x="340" y="61" class="mono step-label">Guard failed → discard &amp; retry</text>
+
+  <!-- Co-evolution feedback: Model -> SAEs (bottom arc) -->
+  <path d="M 762 180 L 762 232 L 334 232 L 334 184" fill="none" stroke="#2D6A5B" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <rect x="424" y="220" width="270" height="22" rx="4" fill="#FDFCF8"/>
+  <text x="559" y="235" class="mono step-label" style="fill:#2D6A5B; font-weight:600;">4. Local SAE Patch (0.13% downstream latents)</text>
+
+  <!-- Final Unseen Eval Box -->
+  <rect x="592" y="272" width="280" height="54" rx="8" fill="#F5F5F3" stroke="#262624" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="732" y="295" class="sans card-title" style="font-size:13px;">Strictly Unseen Verification</text>
+  <text x="732" y="314" class="mono card-sub">EleutherAI lm-eval (13 tasks) + TruthfulQA</text>
+
+  <!-- Model -> Eval -->
+  <line x1="812" y1="180" x2="812" y2="268" stroke="#262624" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Practice-only note on left bottom -->
+  <rect x="28" y="272" width="490" height="54" rx="8" fill="#F8F8F5" stroke="#DCDCD7" stroke-width="1.2"/>
+  <text x="273" y="295" class="sans card-sub" style="fill:#262624; font-weight:500;">Anti-Leakage Split Boundary</text>
+  <text x="273" y="314" class="sans card-sub">Tools only read the practice split; held-out &amp; lm-eval are scored strictly after editing ends.</text>
+</svg>

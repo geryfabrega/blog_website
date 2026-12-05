@@ -4,6 +4,9 @@ export interface BlogPost {
   date: string;
   excerpt: string;
   content: string;
+  banner?: string;
+  bannerAlt?: string;
+  bannerCaption?: string;
 }
 
 // Import all markdown files from the blog-posts directory
@@ -71,6 +74,9 @@ export function getAllBlogPosts(): BlogPost[] {
         date: frontmatter.date || "",
         excerpt: frontmatter.excerpt || "",
         content: body,
+        banner: frontmatter.banner || undefined,
+        bannerAlt: frontmatter.bannerAlt || undefined,
+        bannerCaption: frontmatter.bannerCaption || undefined,
       });
     } catch (error) {
       console.error(`Error parsing blog post ${slug}:`, error);

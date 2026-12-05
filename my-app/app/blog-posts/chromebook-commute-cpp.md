@@ -10,7 +10,7 @@ I picked up an old Chromebook from Facebook Marketplace to practice C++ on my co
 
 ![My Chromebook](/blog-images/laptop.jpg)
 
-My aim was to have some low cost laptop where I could focus on refining my skillset, something where I can't get distrated.
+My aim was to have some low cost laptop where I could focus on refining my skillset, something where I can't get distracted.
 
 ![My LC](/blog-images/leetcode_screenshot.png)
 
@@ -20,11 +20,11 @@ Having just a chromebook with a linux VM was really fun, I like the idea of tech
 
 ## Commute Training
 
-During this time my commut was about 50 minutes by train, I typically spent the mornings doing LC, and the evenings reading a dense textbook. 
+During this time my commute was about 50 minutes by train, I typically spent the mornings doing LC, and the evenings reading a dense textbook. 
 
 ## Tech Minimalism
 
-I've noticed when tech is more specialized it's more appreciated. Digital single purpose cameras make taking photos seem more authentic. Really makes you appreciate the craft, thats how I threat my chrome book. 
+I've noticed when tech is more specialized it's more appreciated. Digital single purpose cameras make taking photos seem more authentic. Really makes you appreciate the craft, that's how I treat my Chromebook. 
 
 ## Final Takeaway
 

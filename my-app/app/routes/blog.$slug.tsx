@@ -90,17 +90,42 @@ const markdownComponents: Components = {
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
   const { post } = loaderData;
+  const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const bannerSrc = post.banner
+    ? post.banner.startsWith("http://") || post.banner.startsWith("https://")
+      ? post.banner
+      : post.banner.startsWith("/")
+        ? `${baseUrl}${post.banner}`
+        : `${baseUrl}/blog-images/${post.banner}`
+    : undefined;
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
       <Link
         to="/blog"
-        className="inline-block font-mono text-xs uppercase tracking-[0.12em] text-[#73736E] hover:text-[#141413] transition-colors mb-10"
+        className="inline-block font-mono text-xs uppercase tracking-[0.12em] text-[#73736E] hover:text-[#141413] transition-colors mb-8"
       >
         ← Back to Writing
       </Link>
 
       <article>
+        {bannerSrc && (
+          <figure className="mb-10">
+            <div className="overflow-hidden rounded-md border border-[#DCDCD7] bg-[#EEEEEA]">
+              <img
+                src={bannerSrc}
+                alt={post.bannerAlt || post.title}
+                className="w-full aspect-[21/9] object-cover object-center"
+              />
+            </div>
+            {post.bannerCaption && (
+              <figcaption className="mt-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-[#73736E]">
+                <span>{post.bannerCaption}</span>
+              </figcaption>
+            )}
+          </figure>
+        )}
+
         <header className="pb-8 mb-10 border-b border-[#DCDCD7]">
           <time className="block font-mono text-xs text-[#73736E] mb-3">
             {new Date(post.date).toLocaleDateString("en-US", {

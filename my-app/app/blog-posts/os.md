@@ -1,29 +1,29 @@
 ---
-title: "kernal Journey Part 1"
+title: "Kernel Journey Part 1"
 date: "2025-11-19"
 excerpt: "The Start of a very long divine comedy..."
 ---
 
 # Why Build an Operating System?
 
-Recently I have started a deep dive journey to learn systems programming, this is a field I'll admit has been very imtimidating to get into, it has always appeared to me as a sign of excellence or a final frontier to conquer in the world of software engineering. I have always been employed within the *application layer*, making full stack web apps or some services to achieve some business need, which so far has been an excellent career. However I have found my self critically lacking in systems/ OS knowledge. To mitigate this I took the time to read *Operating Systems Three Easy Pieces* by *Remzi & Andrea Arpaci-Dusseau*. This was an excellent read however I was left with many questions on how OS concepts are implemented. How can we write C code to actually create virtual memory? What does a sys call look like when implemented from scratch? What better way than to build a very minimal OS!
+Recently I have started a deep dive journey to learn systems programming, this is a field I'll admit has been very intimidating to get into, it has always appeared to me as a sign of excellence or a final frontier to conquer in the world of software engineering. I have always been employed within the *application layer*, making full stack web apps or some services to achieve some business need, which so far has been an excellent career. However I have found my self critically lacking in systems/ OS knowledge. To mitigate this I took the time to read *Operating Systems Three Easy Pieces* by *Remzi & Andrea Arpaci-Dusseau*. This was an excellent read however I was left with many questions on how OS concepts are implemented. How can we write C code to actually create virtual memory? What does a sys call look like when implemented from scratch? What better way than to build a very minimal OS!
 
 ## The initial journey
 
 Building an OS is no joke, a journey that may take months to years to achieve, a project like this can be largely open ended; due to this I will set short term goals depending on my progress. For now these goals are.
 
-- **Boot the kernal**
+- **Boot the kernel**
 - **Basic Graphics and text output**
 - **Implement Paging**
 - **Implement a Physical Memory Manager**
-- **Implement a Simple kernal Heap**
+- **Implement a Simple kernel Heap**
 
-Part 1 of this series will document how I created a minimally bootable kernal that can print text to the screen
+Part 1 of this series will document how I created a minimally bootable kernel that can print text to the screen
 
-## Creating a minimally bootable kernal
+## Creating a minimally bootable kernel
 
 All code can be found in on [github](https://github.com/geryfabrega/my_os)
-p.s. I largely used [this](https://wiki.osdev.org/Limine_Bare_Bones) tutorial from OSdev.org to assist with booting into my kernal.
+p.s. I largely used [this](https://wiki.osdev.org/Limine_Bare_Bones) tutorial from OSdev.org to assist with booting into my kernel.
 
 ### The Boot Environment
 
@@ -144,7 +144,7 @@ for (uint32_t row = 0; row < F.height; ++row) {
 
 For my text draws in `kmain()`, I used white-on-black (`0xffffff` / `0x000000`), but this can also be represented as `0xffffffff` in 32-bit formats depending on channel layout.
 
-This is where my kernel "hello world" came from: a loaded PSF font blob from my OS assets rendered directly through linear framebuffer writes. No terminal, no userspace, no libc print, just direct pixel writes from kernal space.
+This is where my kernel "hello world" came from: a loaded PSF font blob from my OS assets rendered directly through linear framebuffer writes. No terminal, no userspace, no libc print, just direct pixel writes from kernel space.
 
 ## Debugging the Draw Path with QEMU + GDB
 
@@ -155,7 +155,7 @@ I launched QEMU with debug flags so it exposes a gdb server and pauses at startu
 - `-s` starts the gdb server on `tcp::1234`
 - `-S` stops CPU execution immediately so we can attach first
 
-![Setting Breakpoint at kernal entry](/blog-images/set_break_point.png)
+![Setting Breakpoint at kernel entry](/blog-images/set_break_point.png)
 
 Then in gdb I:
 
